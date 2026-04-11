@@ -22,6 +22,7 @@ Version 1.0 of this spec was designed around the following transports and backen
 - SOCKS5
 - SSH (password or private key)
 - Shadowsocks — used with Slipstream via [SIP003](https://github.com/Mygod/slipstream-rust/blob/main/docs/sip003.md), or with DNSTT via the [Mygod/dnstt](https://github.com/Mygod/dnstt) fork which adds a server-side SIP003 wrapper
+- Custom — arbitrary TCP service forwarding (e.g. VLESS, VMESS, or any other protocol)
 
 The format is intentionally extensible — new transports and backends can be added without changing the URL grammar. See [§7 of SPEC.md](SPEC.md#7-future-extensions) for guidance.
 

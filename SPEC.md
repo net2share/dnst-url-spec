@@ -30,32 +30,33 @@ This version of the specification was designed around the following transports a
 - SOCKS5 (`socks`)
 - SSH (`ssh`) — password or private key authentication
 - Shadowsocks (`shadowsocks`) — used with Slipstream via [SIP003](https://github.com/Mygod/slipstream-rust/blob/main/docs/sip003.md), or with DNSTT via the [Mygod/dnstt](https://github.com/Mygod/dnstt) fork which adds a server-side SIP003 wrapper
+- Custom (`custom`) — arbitrary TCP service forwarding (e.g. VLESS, VMESS, or any other protocol)
 
 ## 2. Human-readable form
 
 ### 2.1 Grammar
 
 ```
-dnst://<transport>@<domain>/<backend>?<params>#<tag>
+dnst://<domain>/<transport>/<backend>?<params>#<tag>
 ```
 
 | Component     | Meaning                                                                 |
 | ------------- | ----------------------------------------------------------------------- |
 | `dnst://`     | Scheme — fixed                                                          |
-| `<transport>` | Transport type (e.g. `dnstt`, `vaydns`, `slipstream`, `masterdns`)      |
 | `<domain>`    | Tunnel domain (the NS-delegated name)                                   |
-| `<backend>`   | Backend type (e.g. `socks`, `ssh`, `shadowsocks`)                       |
+| `<transport>` | Transport type (e.g. `dnstt`, `vaydns`, `slipstream`, `masterdns`)      |
+| `<backend>`   | Backend type (e.g. `socks`, `ssh`, `shadowsocks`, `custom`)             |
 | `<params>`    | URL-encoded query string of transport and backend parameters (see §2.3) |
 | `<tag>`       | Optional human-friendly name for the tunnel (URL-fragment)              |
 
-The transport occupies the URL authority's userinfo position (`<transport>@<domain>`), keeping the structure identical regardless of which transport is used. The backend type lives in the path. The tag, when present, is placed in the URL fragment, since it does not affect the resource being addressed.
+The domain occupies the URL authority position, while the transport and backend types form the path (`/<transport>/<backend>`). The tag, when present, is placed in the URL fragment, since it does not affect the resource being addressed.
 
 ### 2.2 Distinguishing the two forms
 
 A parser distinguishes the two forms by inspecting the content immediately after the `dnst://` prefix:
 
-- If it contains an `@` character, it is the **human-readable form**
-- Otherwise, it is the **base64-JSON form**
+- If it contains a `/` character, it is the **human-readable form** (the domain will always contain a `/` before the transport path)
+- Otherwise, it is the **base64-JSON form** (base64url characters only, no `/`)
 
 ### 2.3 Parameters
 
@@ -185,7 +186,7 @@ The payload is the JSON object defined in §3.2, encoded with **base64url withou
 
 | Field      | Type   | Used by                 | Meaning                                      |
 | ---------- | ------ | ----------------------- | -------------------------------------------- |
-| `type`     | string | all                     | Backend type (`socks`, `ssh`, `shadowsocks`) |
+| `type`     | string | all                     | Backend type (`socks`, `ssh`, `shadowsocks`, `custom`) |
 | `user`     | string | socks, ssh              | Username                                     |
 | `password` | string | socks, ssh, shadowsocks | Password / shared key                        |
 | `pk`       | string | ssh                     | SSH private key (PEM)                        |
@@ -202,7 +203,7 @@ The human-readable and base64-JSON forms are semantically equivalent: any config
 A conforming **client**:
 
 - MUST parse both the human-readable and base64-JSON forms
-- MUST distinguish the two forms by checking for `@` in the content after `dnst://`
+- MUST distinguish the two forms by checking for `/` in the content after `dnst://`
 - MUST ignore unknown parameters (forward compatibility)
 - SHOULD validate that required transport/backend fields are present before attempting to connect
 

@@ -9,13 +9,13 @@ In all examples below, `pubkey`, `cert`, and similar long values are abbreviated
 ### DNSTT + SOCKS
 
 ```
-dnst://dnstt@t.example.com/socks?pubkey=ab3f...c8#my-tunnel
+dnst://t.example.com/dnstt/socks?pubkey=ab3f...c8#my-tunnel
 ```
 
 ### DNSTT + SSH (password)
 
 ```
-dnst://dnstt@t.example.com/ssh?pubkey=ab3f...c8&user=tunnel&password=secret#my-tunnel
+dnst://t.example.com/dnstt/ssh?pubkey=ab3f...c8&user=tunnel&password=secret#my-tunnel
 ```
 
 ### DNSTT + Shadowsocks
@@ -23,7 +23,7 @@ dnst://dnstt@t.example.com/ssh?pubkey=ab3f...c8&user=tunnel&password=secret#my-t
 Requires a DNSTT server with SIP003 plugin support, such as the [Mygod/dnstt](https://github.com/Mygod/dnstt) fork which wraps `dnstt-server` as a Shadowsocks plugin.
 
 ```
-dnst://dnstt@t.example.com/shadowsocks?pubkey=ab3f...c8&method=aes-256-gcm&password=secret#my-tunnel
+dnst://t.example.com/dnstt/shadowsocks?pubkey=ab3f...c8&method=aes-256-gcm&password=secret#my-tunnel
 ```
 
 ## VayDNS
@@ -31,37 +31,37 @@ dnst://dnstt@t.example.com/shadowsocks?pubkey=ab3f...c8&method=aes-256-gcm&passw
 ### VayDNS + SOCKS (minimal)
 
 ```
-dnst://vaydns@t.example.com/socks?pubkey=ab3f...c8&record-type=txt#my-tunnel
+dnst://t.example.com/vaydns/socks?pubkey=ab3f...c8&record-type=txt#my-tunnel
 ```
 
 ### VayDNS + SOCKS (tuned)
 
 ```
-dnst://vaydns@t.example.com/socks?pubkey=ab3f...c8&record-type=txt&clientid-size=2&keepalive=10s&idle-timeout=60s#my-tunnel
+dnst://t.example.com/vaydns/socks?pubkey=ab3f...c8&record-type=txt&clientid-size=2&keepalive=10s&idle-timeout=60s#my-tunnel
 ```
 
 ### VayDNS + SOCKS with auth
 
 ```
-dnst://vaydns@t.example.com/socks?pubkey=ab3f...c8&record-type=txt&user=foo&password=bar#my-tunnel
+dnst://t.example.com/vaydns/socks?pubkey=ab3f...c8&record-type=txt&user=foo&password=bar#my-tunnel
 ```
 
 ### VayDNS + SSH (password)
 
 ```
-dnst://vaydns@t.example.com/ssh?pubkey=ab3f...c8&record-type=txt&user=tunnel&password=secret#my-tunnel
+dnst://t.example.com/vaydns/ssh?pubkey=ab3f...c8&record-type=txt&user=tunnel&password=secret#my-tunnel
 ```
 
 ### VayDNS + SSH (private key)
 
 ```
-dnst://vaydns@t.example.com/ssh?pubkey=ab3f...c8&record-type=txt&user=tunnel&pk=MIIEowIBAAKCAQEA...#my-tunnel
+dnst://t.example.com/vaydns/ssh?pubkey=ab3f...c8&record-type=txt&user=tunnel&pk=MIIEowIBAAKCAQEA...#my-tunnel
 ```
 
 ### VayDNS in DNSTT-compat mode
 
 ```
-dnst://vaydns@t.example.com/socks?pubkey=ab3f...c8&record-type=txt&dnstt-compat=true#my-tunnel
+dnst://t.example.com/vaydns/socks?pubkey=ab3f...c8&record-type=txt&dnstt-compat=true#my-tunnel
 ```
 
 ## Slipstream
@@ -69,13 +69,13 @@ dnst://vaydns@t.example.com/socks?pubkey=ab3f...c8&record-type=txt&dnstt-compat=
 ### Slipstream + SOCKS (no cert)
 
 ```
-dnst://slipstream@a.example.com/socks#my-tunnel
+dnst://a.example.com/slipstream/socks#my-tunnel
 ```
 
 ### Slipstream + SOCKS (with cert)
 
 ```
-dnst://slipstream@a.example.com/socks?cert=MIIBkTCB...#my-tunnel
+dnst://a.example.com/slipstream/socks?cert=MIIBkTCB...#my-tunnel
 ```
 
 ### Slipstream + Shadowsocks
@@ -83,7 +83,7 @@ dnst://slipstream@a.example.com/socks?cert=MIIBkTCB...#my-tunnel
 Slipstream is typically paired with Shadowsocks via [SIP003](https://github.com/Mygod/slipstream-rust/blob/main/docs/sip003.md), where slipstream-server runs as a Shadowsocks plugin on the server side. The same approach also works with DNSTT via the [Mygod/dnstt](https://github.com/Mygod/dnstt) fork.
 
 ```
-dnst://slipstream@a.example.com/shadowsocks?cert=MIIBkTCB...&method=aes-256-gcm&password=secret#my-tunnel
+dnst://a.example.com/slipstream/shadowsocks?cert=MIIBkTCB...&method=aes-256-gcm&password=secret#my-tunnel
 ```
 
 ## MasterDNS
@@ -91,13 +91,21 @@ dnst://slipstream@a.example.com/shadowsocks?cert=MIIBkTCB...&method=aes-256-gcm&
 ### MasterDNS + SOCKS
 
 ```
-dnst://masterdns@v.example.com/socks?mkey=abcdef1234&encryption=5#my-tunnel
+dnst://v.example.com/masterdns/socks?mkey=abcdef1234&encryption=5#my-tunnel
 ```
 
 ### MasterDNS + SOCKS with auth
 
 ```
-dnst://masterdns@v.example.com/socks?mkey=abcdef1234&encryption=5&user=foo&password=bar#my-tunnel
+dnst://v.example.com/masterdns/socks?mkey=abcdef1234&encryption=5&user=foo&password=bar#my-tunnel
+```
+
+### MasterDNS + Custom (TCP forwarding)
+
+MasterDnsVPN supports a TCP forwarding mode that can carry any protocol (VLESS, VMESS, etc.). This maps to the `custom` backend type.
+
+```
+dnst://v.example.com/masterdns/custom?mkey=abcdef1234&encryption=5#my-tunnel
 ```
 
 ## Base64-JSON form
