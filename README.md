@@ -48,3 +48,7 @@ IP-level DNS tunnels like [iodine](https://github.com/yarrick/iodine) are intent
 - [SlipGate](https://github.com/anonvector/slipgate) — Linux server tunnel manager (planned)
 
 If you're implementing `dnst://` in your project, open a PR to add it here.
+
+## License
+
+[MIT](LICENSE)
