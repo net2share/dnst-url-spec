@@ -41,8 +41,8 @@ IP-level DNS tunnels like [iodine](https://github.com/yarrick/iodine) are intent
 
 ## Adopters
 
-- [DNSTM](https://github.com/net2share/dnstm) — DNS tunnel manager (planned)
-- [DNSTC](https://github.com/net2share/dnstc) — DNS tunnel client (planned)
+- [DNSTM](https://github.com/net2share/dnstm) — DNS tunnel manager (since v0.8.0)
+- [DNSTC](https://github.com/net2share/dnstc) — DNS tunnel client (imports DNSTT and Slipstream tunnels)
 - [Hiddify](https://github.com/hiddify/hiddify-app) — multi-protocol proxy client (planned)
 - [SlipNet](https://github.com/anonvector/SlipNet) — Android proxy client (planned)
 - [SlipGate](https://github.com/anonvector/slipgate) — Linux server tunnel manager (planned)
