@@ -58,6 +58,14 @@ dnst://t.example.com/vaydns/ssh?pubkey=ab3f...c8&record-type=txt&user=tunnel&pas
 dnst://t.example.com/vaydns/ssh?pubkey=ab3f...c8&record-type=txt&user=tunnel&pk=MIIEowIBAAKCAQEA...#my-tunnel
 ```
 
+### VayDNS + Reverse
+
+Opened on a server with free internet access, which becomes the way out for the tunnel's server. Private, like a password.
+
+```
+dnst://r.example.com/vaydns/reverse?pubkey=ab3f...c8&record-type=txt&secret=7c1d...e4#way-out
+```
+
 ### VayDNS in DNSTT-compat mode
 
 ```
