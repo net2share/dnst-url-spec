@@ -24,6 +24,8 @@ Version 1.0 of this spec was designed around the following transports and backen
 - Shadowsocks — used with Slipstream via [SIP003](https://github.com/Mygod/slipstream-rust/blob/main/docs/sip003.md), or with DNSTT via the [Mygod/dnstt](https://github.com/Mygod/dnstt) fork which adds a server-side SIP003 wrapper
 - Custom — arbitrary TCP service forwarding (e.g. VLESS, VMESS, or any other protocol)
 
+Version 1.1 adds the **Reverse** backend, used with VayDNS: the client gives the server a way out to the internet. All links of version 1.0 stay valid.
+
 The format is intentionally extensible — new transports and backends can be added without changing the URL grammar. See [§7 of SPEC.md](SPEC.md#7-future-extensions) for guidance.
 
 ### Not in scope
@@ -37,7 +39,7 @@ IP-level DNS tunnels like [iodine](https://github.com/yarrick/iodine) are intent
 
 ## Status
 
-**Stable — v1.0.** See [net2share/vaydns#49](https://github.com/net2share/vaydns/issues/49) for the conversation that led to this spec.
+**Stable — v1.1.** See [net2share/vaydns#49](https://github.com/net2share/vaydns/issues/49) for the conversation that led to this spec.
 
 ## Adopters
 

@@ -1,7 +1,7 @@
 # dnst:// URL Specification
 
 **Status:** Stable  
-**Version:** 1.0
+**Version:** 1.1
 
 ## 1. Overview
 
@@ -31,6 +31,7 @@ This version of the specification was designed around the following transports a
 - SSH (`ssh`) — password or private key authentication
 - Shadowsocks (`shadowsocks`) — used with Slipstream via [SIP003](https://github.com/Mygod/slipstream-rust/blob/main/docs/sip003.md), or with DNSTT via the [Mygod/dnstt](https://github.com/Mygod/dnstt) fork which adds a server-side SIP003 wrapper
 - Custom (`custom`) — arbitrary TCP service forwarding (e.g. VLESS, VMESS, or any other protocol)
+- Reverse (`reverse`) — used with VayDNS: the client gives the server a way out to the internet (see §2.6)
 
 ## 2. Human-readable form
 
@@ -45,7 +46,7 @@ dnst://<domain>/<transport>/<backend>?<params>#<tag>
 | `dnst://`     | Scheme — fixed                                                          |
 | `<domain>`    | Tunnel domain (the NS-delegated name)                                   |
 | `<transport>` | Transport type (e.g. `dnstt`, `vaydns`, `slipstream`, `masterdns`)      |
-| `<backend>`   | Backend type (e.g. `socks`, `ssh`, `shadowsocks`, `custom`)             |
+| `<backend>`   | Backend type (e.g. `socks`, `ssh`, `shadowsocks`, `custom`, `reverse`)  |
 | `<params>`    | URL-encoded query string of transport and backend parameters (see §2.3) |
 | `<tag>`       | Optional human-friendly name for the tunnel (URL-fragment)              |
 
@@ -86,6 +87,7 @@ Where the same parameter is semantically identical across multiple layers, the s
 | `password` | string                | socks, ssh, shadowsocks | Password / shared key                                            |
 | `pk`       | base64url(key body)   | ssh                     | SSH private key (see §2.4)                                       |
 | `method`   | string                | shadowsocks             | Encryption method (e.g. `aes-256-gcm`, `chacha20-ietf-poly1305`) |
+| `secret`   | hex string (64 chars) | reverse                 | Proves to the server that the client may be its way out (§2.6)   |
 
 ### 2.4 Encoding of certificates and keys
 
@@ -124,6 +126,15 @@ In the JSON form (§3), `cert` and `pk` are stored as **PEM strings** directly, 
 ### 2.5 Tag
 
 The tag is an arbitrary user-friendly name for the configuration. It is placed in the URL fragment and MUST be percent-encoded if it contains characters not permitted in a URL fragment. Clients MAY treat the tag as a display label only and SHOULD NOT use it as a unique identifier.
+
+### 2.6 Reverse backend
+
+With every other backend, the client uses a service of the server. With `reverse` it is the other way round: the client runs on a computer with free internet access and opens the tunnel, and the server's programs reach the internet through that computer.
+
+- `secret` is required.
+- The link gives its user no proxy.
+- `dnstt-compat` and `clientid-size` are not used with it; a client ignores them.
+- Whoever has the link can become the server's way out, and then sees where its programs connect to. Keep such a link as private as a password.
 
 ## 3. Base64-JSON form
 
@@ -186,11 +197,12 @@ The payload is the JSON object defined in §3.2, encoded with **base64url withou
 
 | Field      | Type   | Used by                 | Meaning                                      |
 | ---------- | ------ | ----------------------- | -------------------------------------------- |
-| `type`     | string | all                     | Backend type (`socks`, `ssh`, `shadowsocks`, `custom`) |
+| `type`     | string | all                     | Backend type (`socks`, `ssh`, `shadowsocks`, `custom`, `reverse`) |
 | `user`     | string | socks, ssh              | Username                                     |
 | `password` | string | socks, ssh, shadowsocks | Password / shared key                        |
 | `pk`       | string | ssh                     | SSH private key (PEM)                        |
 | `method`   | string | shadowsocks             | Encryption method                            |
+| `secret`   | string | reverse                 | Secret of the reverse tunnel (64-char hex)   |
 
 Fields not applicable to the active transport or backend type SHOULD be omitted.
 
@@ -205,6 +217,7 @@ A conforming **client**:
 - MUST parse both the human-readable and base64-JSON forms
 - MUST distinguish the two forms by checking for `/` in the content after `dnst://`
 - MUST ignore unknown parameters (forward compatibility)
+- MUST NOT connect with a link whose transport or backend type it does not support, and SHOULD say so
 - SHOULD validate that required transport/backend fields are present before attempting to connect
 
 A conforming **generator**:
