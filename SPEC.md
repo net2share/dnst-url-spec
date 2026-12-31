@@ -73,11 +73,11 @@ Where the same parameter is semantically identical across multiple layers, the s
 | --------------- | --------------------- | ------------- | --------------------------------------------------------------------------------------------- |
 | `pubkey`        | hex string (64 chars) | dnstt, vaydns | Server public key                                                                             |
 | `cert`          | base64url(DER)        | slipstream    | TLS certificate (see §2.4). May be omitted; the client then cannot check the server           |
-| `record-type`   | string                | vaydns        | DNS record type: `txt` (default), `cname`, `a`, `aaaa`, `mx`, `ns`, `srv`; from VayDNS v0.4.0 on also `null`, `caa`, `private`, `https`, `ptr`, or a number from `65280` to `65534` |
+| `record-type`   | string                | vaydns        | DNS record type: `txt` (default), `cname`, `a`, `aaaa`, `mx`, `ns`, `srv`; from VayDNS v0.2.8 on also `null` and `caa`; from v0.4.0 on also `private`, `https`, `ptr`, or a number from `65280` to `65534` |
 | `dnstt-compat`  | bool                  | vaydns        | Use DNSTT wire compatibility mode. Deprecated: VayDNS v0.5 removes it                         |
 | `clientid-size` | int                   | vaydns        | Client ID size in bytes. If missing, VayDNS from v0.3.0 on tries 4 and 2, and older versions use 2, so any other size must be in the link. Deprecated: VayDNS v0.5 ignores it |
-| `idle-timeout`  | duration (e.g. `60s`) | vaydns        | Idle session timeout. Default `10s`, or `2m` with `dnstt-compat`                              |
-| `keepalive`     | duration              | vaydns        | Keepalive interval. Default `2s`, or `10s` with `dnstt-compat`                                |
+| `idle-timeout`  | duration (e.g. `60s`) | vaydns        | Idle session timeout. Default `10s`, or `2m` with `dnstt-compat`. VayDNS before v0.2.7 used `60s` |
+| `keepalive`     | duration              | vaydns        | Keepalive interval. Default `2s`, or `10s` with `dnstt-compat`. VayDNS before v0.2.7 used `10s` |
 | `mkey`          | hex string            | masterdns     | Pre-shared symmetric encryption key                                                           |
 | `encryption`    | int                   | masterdns     | Encryption method ID (0=None, 1=XOR, 2=ChaCha20, 3=AES-128-GCM, 4=AES-192-GCM, 5=AES-256-GCM) |
 
