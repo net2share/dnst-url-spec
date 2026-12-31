@@ -31,7 +31,7 @@ dnst://t.example.com/dnstt/shadowsocks?pubkey=ab3f...c8&method=aes-256-gcm&passw
 ### VayDNS + SOCKS (minimal)
 
 ```
-dnst://t.example.com/vaydns/socks?pubkey=ab3f...c8&record-type=txt#my-tunnel
+dnst://t.example.com/vaydns/socks?pubkey=ab3f...c8#my-tunnel
 ```
 
 ### VayDNS + SOCKS (tuned)
@@ -43,19 +43,19 @@ dnst://t.example.com/vaydns/socks?pubkey=ab3f...c8&record-type=cname&keepalive=5
 ### VayDNS + SOCKS with auth
 
 ```
-dnst://t.example.com/vaydns/socks?pubkey=ab3f...c8&record-type=txt&user=foo&password=bar#my-tunnel
+dnst://t.example.com/vaydns/socks?pubkey=ab3f...c8&user=foo&password=bar#my-tunnel
 ```
 
 ### VayDNS + SSH (password)
 
 ```
-dnst://t.example.com/vaydns/ssh?pubkey=ab3f...c8&record-type=txt&user=tunnel&password=secret#my-tunnel
+dnst://t.example.com/vaydns/ssh?pubkey=ab3f...c8&user=tunnel&password=secret#my-tunnel
 ```
 
 ### VayDNS + SSH (private key)
 
 ```
-dnst://t.example.com/vaydns/ssh?pubkey=ab3f...c8&record-type=txt&user=tunnel&pk=MIIEowIBAAKCAQEA...#my-tunnel
+dnst://t.example.com/vaydns/ssh?pubkey=ab3f...c8&user=tunnel&pk=MIIEowIBAAKCAQEA...#my-tunnel
 ```
 
 ### VayDNS + Reverse
@@ -63,7 +63,7 @@ dnst://t.example.com/vaydns/ssh?pubkey=ab3f...c8&record-type=txt&user=tunnel&pk=
 Opened on a server with free internet access, which becomes the way out for the tunnel's server. Private, like a password.
 
 ```
-dnst://r.example.com/vaydns/reverse?pubkey=ab3f...c8&record-type=txt&secret=7c1d...e4#way-out
+dnst://r.example.com/vaydns/reverse?pubkey=ab3f...c8&secret=7c1d...e4#way-out
 ```
 
 ### VayDNS in DNSTT-compat mode

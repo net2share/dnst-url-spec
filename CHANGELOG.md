@@ -6,6 +6,14 @@ The version of the specification has two numbers. Releases have a third one, for
 - **1.x:** something new. All older links stay valid.
 - **x.0:** older links may not work any more.
 
+## Unreleased
+
+All older links stay valid.
+
+**New**
+
+- If `record-type` is missing, or if `txt` does not work, a VayDNS client may try other record types ([§2.3.1](SPEC.md#231-transport-parameters)).
+
 ## 1.1.0 (2026-12-31)
 
 All links of version 1.0 stay valid.
