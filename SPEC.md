@@ -14,6 +14,8 @@ Two equivalent forms are defined:
 
 A compliant client MUST support parsing both forms. A compliant generator SHOULD be able to emit both.
 
+**A link is a secret.** It can contain passwords or an SSH private key, and whoever has it can use the tunnel. The base64-JSON form is no protection: everybody can decode it. Tools that create links SHOULD say so.
+
 ### 1.1 Scope
 
 This version of the specification was designed around the following transports and backends. Parameter names and semantics are defined with these in mind, but the grammar is deliberately extensible (see §7).
@@ -70,12 +72,12 @@ Where the same parameter is semantically identical across multiple layers, the s
 | Parameter       | Type                  | Used by       | Meaning                                                                                       |
 | --------------- | --------------------- | ------------- | --------------------------------------------------------------------------------------------- |
 | `pubkey`        | hex string (64 chars) | dnstt, vaydns | Server public key                                                                             |
-| `cert`          | base64url(DER)        | slipstream    | TLS certificate (see §2.4). May be omitted                                                    |
-| `record-type`   | string                | vaydns        | DNS record type (`txt`, `cname`, `a`, `aaaa`, `mx`, `ns`, `srv`)                              |
-| `dnstt-compat`  | bool                  | vaydns        | Use DNSTT wire compatibility mode                                                             |
-| `clientid-size` | int                   | vaydns        | Client ID size in bytes                                                                       |
-| `idle-timeout`  | duration (e.g. `60s`) | vaydns        | Idle session timeout                                                                          |
-| `keepalive`     | duration              | vaydns        | Keepalive interval                                                                            |
+| `cert`          | base64url(DER)        | slipstream    | TLS certificate (see §2.4). May be omitted; the client then cannot check the server           |
+| `record-type`   | string                | vaydns        | DNS record type: `txt` (default), `cname`, `a`, `aaaa`, `mx`, `ns`, `srv`; from VayDNS v0.4.0 on also `null`, `caa`, `private`, `https`, `ptr`, or a number from `65280` to `65534` |
+| `dnstt-compat`  | bool                  | vaydns        | Use DNSTT wire compatibility mode. Deprecated: VayDNS v0.5 removes it                         |
+| `clientid-size` | int                   | vaydns        | Client ID size in bytes. If missing, VayDNS from v0.3.0 on tries 4 and 2, and older versions use 2, so any other size must be in the link. Deprecated: VayDNS v0.5 ignores it |
+| `idle-timeout`  | duration (e.g. `60s`) | vaydns        | Idle session timeout. Default `10s`, or `2m` with `dnstt-compat`                              |
+| `keepalive`     | duration              | vaydns        | Keepalive interval. Default `2s`, or `10s` with `dnstt-compat`                                |
 | `mkey`          | hex string            | masterdns     | Pre-shared symmetric encryption key                                                           |
 | `encryption`    | int                   | masterdns     | Encryption method ID (0=None, 1=XOR, 2=ChaCha20, 3=AES-128-GCM, 4=AES-192-GCM, 5=AES-256-GCM) |
 
@@ -157,9 +159,8 @@ The payload is the JSON object defined in §3.2, encoded with **base64url withou
     "pubkey": "ab3f...c8",
     "record_type": "txt",
     "dnstt_compat": false,
-    "clientid_size": 2,
-    "idle_timeout": "60s",
-    "keepalive": "10s"
+    "idle_timeout": "10s",
+    "keepalive": "2s"
   },
   "backend": {
     "type": "ssh",
@@ -178,6 +179,8 @@ The payload is the JSON object defined in §3.2, encoded with **base64url withou
 | `backend`   | object | yes      | Backend service configuration (§3.2.3) |
 
 #### 3.2.2 `transport` object
+
+The defaults of missing fields are those of §2.3.1.
 
 | Field           | Type   | Used by       | Meaning                                                       |
 | --------------- | ------ | ------------- | ------------------------------------------------------------- |
@@ -231,7 +234,7 @@ A conforming **generator**:
 The base64-JSON form exists for two reasons:
 
 1. **Practical** — some transports (notably Slipstream) require embedding TLS certificates, and SSH backends may require private keys. These are too large or contain newlines that make the human-readable form unwieldy
-2. **Safety** — in heavily surveilled environments, human-readable URLs expose domain names and parameters in plaintext. When share links are distributed via SMS or monitored messengers, the base64 form helps avoid keyword-based detection
+2. **Safety** — in heavily surveilled environments, human-readable URLs expose domain names and parameters in plaintext. When share links are distributed via SMS or monitored messengers, the base64 form helps avoid keyword-based detection. It does not protect the passwords and keys in the link, see §1
 
 Both forms produce the same final configuration; clients should treat them as interchangeable.
 
