@@ -73,7 +73,7 @@ Where the same parameter is semantically identical across multiple layers, the s
 | --------------- | --------------------- | ------------- | --------------------------------------------------------------------------------------------- |
 | `pubkey`        | hex string (64 chars) | dnstt, vaydns | Server public key                                                                             |
 | `cert`          | base64url(DER)        | slipstream    | TLS certificate (see §2.4). May be omitted; the client then cannot check the server           |
-| `record-type`   | string                | vaydns        | DNS record type: `txt` (default), `cname`, `a`, `aaaa`, `mx`, `ns`, `srv`; from VayDNS v0.2.8 on also `null` and `caa`; from v0.4.0 on also `private`, `https`, `ptr`, or a number from `65280` to `65534`. `a` and `aaaa` need v0.3.0 or later on both sides |
+| `record-type`   | string                | vaydns        | DNS record type: `txt`, `cname`, `a`, `aaaa`, `mx`, `ns`, `srv`; from VayDNS v0.2.8 on also `null` and `caa`; from v0.4.0 on also `private`, `https`, `ptr`, or a number from `65280` to `65534`. `a` and `aaaa` need v0.3.0 or later on both sides. If missing, the client may try several types, beginning with `txt`; a client that cannot do that uses `txt`. Some tools always write `txt`, so a client may also try others if `txt` does not work |
 | `dnstt-compat`  | bool                  | vaydns        | Use DNSTT wire compatibility mode. Deprecated: VayDNS v0.5 removes it                         |
 | `clientid-size` | int                   | vaydns        | Client ID size in bytes. If missing, VayDNS from v0.3.0 on tries 4 and 2, and older versions use 2, so any other size must be in the link. Deprecated: VayDNS v0.5 ignores it |
 | `idle-timeout`  | duration (e.g. `60s`) | vaydns        | Idle session timeout. Default `10s`, or `2m` with `dnstt-compat`. VayDNS v0.2.1 to v0.2.6 used `60s` |
@@ -157,7 +157,7 @@ The payload is the JSON object defined in §3.2, encoded with **base64url withou
     "type": "vaydns",
     "domain": "t.example.com",
     "pubkey": "ab3f...c8",
-    "record_type": "txt",
+    "record_type": "cname",
     "dnstt_compat": false,
     "idle_timeout": "10s",
     "keepalive": "2s"
