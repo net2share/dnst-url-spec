@@ -37,7 +37,7 @@ dnst://t.example.com/vaydns/socks?pubkey=ab3f...c8&record-type=txt#my-tunnel
 ### VayDNS + SOCKS (tuned)
 
 ```
-dnst://t.example.com/vaydns/socks?pubkey=ab3f...c8&record-type=txt&clientid-size=2&keepalive=10s&idle-timeout=60s#my-tunnel
+dnst://t.example.com/vaydns/socks?pubkey=ab3f...c8&record-type=cname&keepalive=5s&idle-timeout=25s#my-tunnel
 ```
 
 ### VayDNS + SOCKS with auth
@@ -67,6 +67,8 @@ dnst://r.example.com/vaydns/reverse?pubkey=ab3f...c8&record-type=txt&secret=7c1d
 ```
 
 ### VayDNS in DNSTT-compat mode
+
+Deprecated: VayDNS v0.5 removes this mode.
 
 ```
 dnst://t.example.com/vaydns/socks?pubkey=ab3f...c8&record-type=txt&dnstt-compat=true#my-tunnel
