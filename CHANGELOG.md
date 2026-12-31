@@ -8,7 +8,7 @@ The version of the specification has two numbers. Releases have a third one, for
 
 ## 1.1.0 (2026-12-31)
 
-The first release. Before it, the specification had no releases, only the version number in its text. All links of version 1.0 stay valid.
+All links of version 1.0 stay valid.
 
 **New**
 
@@ -26,7 +26,7 @@ The first release. Before it, the specification had no releases, only the versio
 
 - `dnstt-compat` and `clientid-size`: VayDNS v0.5 removes the first and ignores the second.
 
-## 1.0 (2026-04-11)
+## 1.0.0 (2026-04-11)
 
 The first version: the transports DNSTT, VayDNS, Slipstream and MasterDnsVPN, the backends SOCKS5, SSH, Shadowsocks and Custom, and the two forms of a link.
 
